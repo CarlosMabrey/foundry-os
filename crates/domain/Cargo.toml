@@ -1,0 +1,11 @@
+[package]
+name = "foundry-domain"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+foundry-protocol = { path = "../protocol" }
+serde_json.workspace = true
+thiserror.workspace = true
+

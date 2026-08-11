@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://foundry.local/schemas/protocol/v1/command-envelope.schema.json",
+  "title": "CommandEnvelope",
+  "type": "object",
+  "required": ["protocolVersion", "commandId", "idempotencyKey", "actor", "workspaceId", "sentAt", "payload"],
+  "properties": {
+    "protocolVersion": { "const": "1.0" },
+    "commandId": { "type": "string", "minLength": 1 },
+    "idempotencyKey": { "type": "string", "minLength": 1, "maxLength": 255 },
+    "actor": { "$ref": "#/$defs/actor" },
+    "workspaceId": { "type": "string", "minLength": 1 },
+    "expectedRevision": { "type": "integer", "minimum": 0 },
+    "sentAt": { "type": "string", "format": "date-time" },
+    "payload": {}
+  },
+  "$defs": {
+    "actor": {
+      "type": "object",
+      "required": ["type", "id"],
+      "properties": {
+        "type": { "type": "string", "minLength": 1 },
+        "id": { "type": "string", "minLength": 1 },
+        "sessionId": { "type": "string", "minLength": 1 }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}

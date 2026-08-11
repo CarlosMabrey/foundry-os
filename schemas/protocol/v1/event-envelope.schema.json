@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://foundry.local/schemas/protocol/v1/event-envelope.schema.json",
+  "title": "EventEnvelope",
+  "type": "object",
+  "required": ["protocolVersion", "eventId", "sequence", "type", "occurredAt", "recordedAt", "workspaceId", "correlationId", "causationId", "actor", "aggregate", "data", "redaction"],
+  "properties": {
+    "protocolVersion": { "const": "1.0" },
+    "eventId": { "type": "string" },
+    "sequence": { "type": "integer", "minimum": 1 },
+    "type": { "type": "string", "minLength": 3 },
+    "occurredAt": { "type": "string", "format": "date-time" },
+    "recordedAt": { "type": "string", "format": "date-time" },
+    "workspaceId": { "type": "string" },
+    "projectId": { "type": "string" },
+    "correlationId": { "type": "string" },
+    "causationId": { "type": "string" },
+    "actor": {
+      "type": "object", "required": ["type", "id"],
+      "properties": { "type": { "type": "string" }, "id": { "type": "string" }, "sessionId": { "type": "string" } },
+      "additionalProperties": true
+    },
+    "aggregate": {
+      "type": "object", "required": ["type", "id", "revision"],
+      "properties": { "type": { "type": "string" }, "id": { "type": "string" }, "revision": { "type": "integer", "minimum": 0 } },
+      "additionalProperties": true
+    },
+    "data": {},
+    "redaction": { "type": "string" }
+  },
+  "additionalProperties": true
+}

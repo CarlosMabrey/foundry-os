@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://foundry.local/schemas/protocol/v1/command-outcome.schema.json",
+  "title": "CommandOutcome",
+  "type": "object",
+  "required": ["commandId", "status", "acceptedSequence", "correlationId"],
+  "properties": {
+    "commandId": { "type": "string" },
+    "status": { "enum": ["accepted", "completed"] },
+    "operationId": { "type": "string" },
+    "acceptedSequence": { "type": "integer", "minimum": 1 },
+    "correlationId": { "type": "string" },
+    "result": {}
+  },
+  "additionalProperties": true
+}

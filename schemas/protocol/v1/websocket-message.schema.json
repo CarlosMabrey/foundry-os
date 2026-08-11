@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://foundry.local/schemas/protocol/v1/websocket-message.schema.json",
+  "title": "WebSocketMessage",
+  "oneOf": [
+    {
+      "type": "object", "required": ["type", "subscriptionId", "afterSequence"],
+      "properties": { "type": { "const": "subscribe" }, "subscriptionId": { "type": "string" }, "afterSequence": { "type": "integer", "minimum": 0 }, "filters": { "$ref": "#/$defs/filters" } }
+    },
+    {
+      "type": "object", "required": ["type", "subscriptionId", "sequence"],
+      "properties": { "type": { "const": "ack" }, "subscriptionId": { "type": "string" }, "sequence": { "type": "integer", "minimum": 0 } }
+    },
+    {
+      "type": "object", "required": ["type", "subscriptionId", "afterSequence"],
+      "properties": { "type": { "const": "subscribed" }, "subscriptionId": { "type": "string" }, "afterSequence": { "type": "integer", "minimum": 0 } }
+    },
+    {
+      "type": "object", "required": ["type", "subscriptionId", "event"],
+      "properties": { "type": { "const": "event" }, "subscriptionId": { "type": "string" }, "event": { "$ref": "event-envelope.schema.json" } }
+    },
+    {
+      "type": "object", "required": ["type", "subscriptionId", "oldestAvailableSequence"],
+      "properties": { "type": { "const": "resync_required" }, "subscriptionId": { "type": "string" }, "oldestAvailableSequence": { "type": "integer", "minimum": 1 } }
+    },
+    {
+      "type": "object", "required": ["type", "error"],
+      "properties": {
+        "type": { "const": "error" },
+        "error": {
+          "type": "object",
+          "required": ["code", "message", "retryable", "correlationId"],
+          "properties": {
+            "code": { "type": "string" },
+            "message": { "type": "string" },
+            "retryable": { "type": "boolean" },
+            "correlationId": { "type": "string" },
+            "details": {}
+          },
+          "additionalProperties": true
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "filters": {
+      "type": "object",
+      "properties": { "projectIds": { "type": "array", "items": { "type": "string" } }, "eventPrefixes": { "type": "array", "items": { "type": "string" } } },
+      "additionalProperties": true
+    }
+  }
+}

@@ -1,0 +1,10 @@
+export type ConnectionState = "connecting" | "live" | "offline" | "degraded";
+export type HealthState = "verified" | "waiting" | "failed" | "unknown";
+export type Reality = { id: string; name: string; branch: string; provider?: string; task?: string; agent?: string; health: HealthState; selected?: boolean; changes: number; added: number; removed: number; checkpoint: string; };
+export type GraphNode = { id: string; label: string; kind: "service" | "package" | "module" | "database" | "test"; x: number; y: number; realityId?: string; change?: "added" | "modified" | "removed"; agent?: string; };
+export type GraphEdge = { from: string; to: string; kind?: "dependency" | "reality" };
+export type RepositoryItem = { id: string; label: string; kind: "folder" | "file"; depth: number; status?: "modified" | "added"; };
+export type SemanticChange = { id: string; title: string; detail: string; kind: "added" | "modified" | "removed"; evidence: string; };
+export type WorkspaceProjection = { sequence: number; asOf: string; project: { id: string; name: string; path: string; branch: string }; realities: Reality[]; nodes: GraphNode[]; edges: GraphEdge[]; repository: RepositoryItem[]; changes: SemanticChange[]; };
+export type ServerEnvelope<T> = { data: T; sequence: number; asOf: string };
+export type WorkspaceEvent = { id: string; sequence: number; type: string; aggregateId?: string };

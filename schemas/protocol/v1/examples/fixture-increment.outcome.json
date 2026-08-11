@@ -1,0 +1,7 @@
+{
+  "commandId": "cmd_01900000000070008000000000000001",
+  "status": "completed",
+  "acceptedSequence": 1,
+  "correlationId": "cor_01900000000070008000000000000002",
+  "result": { "value": 1, "revision": 1 }
+}

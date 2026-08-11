@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://foundry.local/schemas/protocol/v1/error-envelope.schema.json",
+  "title": "ErrorEnvelope",
+  "type": "object",
+  "required": ["error"],
+  "properties": {
+    "error": {
+      "type": "object",
+      "required": ["code", "message", "retryable", "correlationId"],
+      "properties": {
+        "code": { "enum": ["VALIDATION_FAILED", "AUTHENTICATION_REQUIRED", "CAPABILITY_DENIED", "REVISION_CONFLICT", "INVALID_STATE_TRANSITION", "NOT_FOUND", "PROVIDER_UNAVAILABLE", "ADAPTER_CAPABILITY_UNSUPPORTED", "WORKTREE_DIRTY", "WORKTREE_CONFLICT", "RUNTIME_UNHEALTHY", "VERIFICATION_FAILED", "VERIFICATION_STALE", "INDEX_STALE", "RATE_LIMITED", "OPERATION_IN_PROGRESS", "INTERNAL_ERROR"] },
+        "message": { "type": "string" },
+        "retryable": { "type": "boolean" },
+        "correlationId": { "type": "string" },
+        "details": {}
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}

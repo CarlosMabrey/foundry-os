@@ -1,0 +1,18 @@
+[package]
+name = "foundry-storage"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+chrono.workspace = true
+foundry-domain = { path = "../domain" }
+foundry-protocol = { path = "../protocol" }
+serde_json.workspace = true
+sqlx.workspace = true
+thiserror.workspace = true
+uuid.workspace = true
+
+[dev-dependencies]
+tokio.workspace = true
+

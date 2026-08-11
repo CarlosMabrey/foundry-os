@@ -1,0 +1,9 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://foundry.local/schemas/protocol/v1/fixture-increment.schema.json",
+  "title": "FixtureIncrement",
+  "type": "object",
+  "required": ["amount"],
+  "properties": { "amount": { "type": "integer", "minimum": -1000, "maximum": 1000, "not": { "const": 0 } } },
+  "additionalProperties": false
+}

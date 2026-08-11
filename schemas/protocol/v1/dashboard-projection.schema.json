@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://foundry.local/schemas/protocol/v1/dashboard-projection.schema.json",
+  "title": "DashboardProjection",
+  "type": "object",
+  "required": ["workspaceId", "fixtureValue", "revision"],
+  "properties": {
+    "workspaceId": { "type": "string" },
+    "fixtureValue": { "type": "integer" },
+    "revision": { "type": "integer", "minimum": 0 }
+  },
+  "additionalProperties": true
+}

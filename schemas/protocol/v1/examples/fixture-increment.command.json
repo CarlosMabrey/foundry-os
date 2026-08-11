@@ -1,0 +1,10 @@
+{
+  "protocolVersion": "1.0",
+  "commandId": "cmd_01900000000070008000000000000001",
+  "idempotencyKey": "desktop-fixture-1",
+  "actor": { "type": "user", "id": "usr_owner", "sessionId": "ses_local" },
+  "workspaceId": "wsp_local",
+  "expectedRevision": 0,
+  "sentAt": "2026-08-11T18:00:00Z",
+  "payload": { "amount": 1 }
+}

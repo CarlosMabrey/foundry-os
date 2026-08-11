@@ -1,0 +1,28 @@
+:root {
+  color-scheme: dark;
+  --color-bg-canvas: #080b0e; --color-bg-shell: #0d1115;
+  --color-surface-1: rgba(20,27,33,.88); --color-surface-2: rgba(27,35,42,.94); --color-critical: #151a1f;
+  --color-line-subtle: rgba(220,235,245,.10); --color-line-strong: rgba(220,235,245,.22);
+  --color-ink: #f2f6f8; --color-ink-secondary: #b7c1c8; --color-ink-muted: #7f8b94;
+  --color-active: #36c8f4; --color-verified: #57c778; --color-waiting: #e6a23c; --color-danger: #e35d5d;
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-6: 24px;
+  --radius-control: 6px; --radius-group: 10px; --radius-focus: 14px;
+  --focus-ring: 0 0 0 2px var(--color-bg-canvas), 0 0 0 4px var(--color-active);
+  font-family: "Segoe UI Variable", "Segoe UI", system-ui, sans-serif; color: var(--color-ink); background: var(--color-bg-canvas);
+}
+* { box-sizing: border-box; }
+button, input { font: inherit; }
+button { color: inherit; }
+button:focus-visible, [tabindex]:focus-visible, a:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.ui-button { min-height: 36px; border: 1px solid var(--color-line-strong); border-radius: var(--radius-control); background: rgba(255,255,255,.04); padding: 0 13px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; font-weight: 600; }
+.ui-button:hover { background: rgba(255,255,255,.08); }
+.ui-button:disabled { cursor: not-allowed; opacity: .45; }
+.ui-icon-button { width: 36px; height: 36px; display: inline-grid; place-items: center; border: 0; border-radius: 8px; background: transparent; color: var(--color-ink-secondary); cursor: pointer; }
+.ui-icon-button:hover { color: var(--color-ink); background: rgba(255,255,255,.07); }
+.ui-badge { height: 23px; display: inline-flex; align-items: center; gap: 7px; padding: 0 8px; border: 1px solid var(--color-line-subtle); border-radius: 999px; color: var(--color-ink-secondary); font-size: 11px; white-space: nowrap; }
+.ui-badge__shape { width: 6px; height: 6px; border-radius: 2px; background: currentColor; }
+.ui-badge--active { color: var(--color-active); }.ui-badge--verified { color: var(--color-verified); }.ui-badge--waiting { color: var(--color-waiting); }.ui-badge--danger { color: var(--color-danger); }
+.ui-material { background: var(--color-surface-1); border: 1px solid var(--color-line-subtle); backdrop-filter: blur(10px); }
+.ui-sr-only { position: absolute!important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+@media (prefers-reduced-transparency: reduce) { .ui-material { background: #141b21; backdrop-filter: none; } }
+@media (forced-colors: active) { * { backdrop-filter: none!important; } }
